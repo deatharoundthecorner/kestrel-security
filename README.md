@@ -18,7 +18,7 @@ Python-based web application security assessment framework featuring scope-contr
 | **Scope & SSRF Guard** | Implemented & Verified | Strict host/URL normalization, wildcard/deny/CIDR checks, DNS pinning (`_ScopedNetworkBackend`), and per-redirect scope revalidation |
 | **Assessment Results & Log Viewer** | Implemented & Verified | Executive summary, 6-card severity summary, target info, sortable findings table, separated network services, 8-capability coverage, and sanitized logs |
 | **Multi-Format Reporting** | Implemented & Verified | `PDF` (14-section ReportLab), `HTML` (autoescaped), `SARIF` (2.1.0), `CSV`, and `JSON` per assessment |
-| **Windows Packaging** | Implemented & Verified | `START_KESTREL.bat`, portable `Kestrel-Portable.exe` (PySide6), and `kestrel-cli.exe` |
+| **Windows Packaging** | Implemented (Local Build Only) | `START_KESTREL.bat` (source launcher); PyInstaller packaging for `Kestrel-Portable.exe` and `kestrel-cli.exe` (pre-built binaries not yet publicly released) |
 
 ---
 
@@ -69,14 +69,17 @@ Or double-click `START_KESTREL.bat` in the repository root.
 
 ### Portable Windows Distribution
 
-Extract `Kestrel-0.3.0-win64-portable.zip` and run `Kestrel-Portable\Kestrel-Portable.exe` (no terminal or administrator privileges required). Note: the portable executables are currently **unsigned**; Windows SmartScreen may display an "Unknown publisher" prompt on first launch.
+> **Availability Notice:** Pre-built portable Windows binaries (`Kestrel-0.3.0-win64-portable.zip`) are **not yet publicly available** for `v0.3.0-beta.1`. This initial beta is distributed as **source code only** while independent clean-machine Windows testing ([docs/WINDOWS_TESTING_CHECKLIST.md](docs/WINDOWS_TESTING_CHECKLIST.md)) and third-party binary redistribution review are completed.
+
+When built locally, extracting `Kestrel-0.3.0-win64-portable.zip` and running `Kestrel-Portable\Kestrel-Portable.exe` launches the desktop dashboard without requiring a terminal or administrator privileges.
 
 ---
 
 ## Known Limitations
 
+- **Source-Code-Only Beta:** Pre-built Windows portable binaries are not yet publicly available.
 - External scanner integrations (`nmap`, `subfinder`, `naabu`, ProjectDiscovery `httpx`, `katana`, `ffuf`, `nuclei`, `nikto`, `sqlmap`, `dalfox`, `interactsh-client`) are optional, mostly not pre-installed, and disabled by default (`KESTREL_ALLOW_EXTERNAL_SCANNERS=false`) because external binaries resolve DNS and redirects internally.
-- Portable Windows executables are unsigned.
+- Local portable Windows executables are unsigned (Windows SmartScreen may display an "Unknown publisher" prompt on first launch).
 
 ---
 
