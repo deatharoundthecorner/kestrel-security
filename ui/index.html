@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1120">
+  <title>Kestrel | Security Assessment</title>
+  <link rel="stylesheet" href="/static/style.css?v=0.3.0.9">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#overview" aria-label="Kestrel overview">
+        <span class="brand-mark">K</span>
+        <span class="brand-text">KESTREL<small>SECURITY PLATFORM</small></span>
+      </a>
+      <div class="sidebar-label">WORKSPACE</div>
+      <nav class="primary-nav" aria-label="Main navigation">
+        <a href="#overview" data-page="overview"><span class="nav-icon">◈</span>Overview</a>
+        <a href="#new-assessment" data-page="new-assessment"><span class="nav-icon">＋</span>New assessment</a>
+        <a href="#results" data-page="results"><span class="nav-icon">◉</span>Assessment results</a>
+        <a href="#history" data-page="history"><span class="nav-icon">◷</span>Scan history</a>
+        <a href="#scope" data-page="scope"><span class="nav-icon">⌖</span>Targets &amp; scope</a>
+        <a href="#vulnerabilities" data-page="vulnerabilities"><span class="nav-icon">◇</span>Vulnerabilities</a>
+        <a href="#recon" data-page="recon"><span class="nav-icon">⌕</span>Reconnaissance</a>
+        <a href="#authentication" data-page="authentication"><span class="nav-icon">▣</span>Authentication</a>
+        <a href="#reports" data-page="reports"><span class="nav-icon">▤</span>Reports</a>
+      </nav>
+      <div class="sidebar-label sidebar-label-lower">SYSTEM</div>
+      <nav class="primary-nav" aria-label="System navigation">
+        <a href="#dependencies" data-page="dependencies"><span class="nav-icon">⛨</span>Dependency health</a>
+        <a href="#settings" data-page="settings"><span class="nav-icon">⚙</span>Settings</a>
+        <a href="#cli-help" data-page="cli-help"><span class="nav-icon">&gt;_</span>CLI help</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <span class="status-dot"></span>
+        <span>Local scanner</span>
+        <span class="version-tag" id="version-tag">v0.3.0</span>
+      </div>
+    </aside>
+
+    <main class="main-shell">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobile-menu" aria-label="Toggle navigation">☰</button>
+        <div class="breadcrumb"><span>KESTREL</span><b>/</b><strong id="page-title">Overview</strong></div>
+        <div class="topbar-right">
+          <div class="local-indicator"><i></i>LOCAL ONLY</div>
+          <select id="active-scan" class="scan-select" aria-label="Selected assessment">
+            <option value="">No assessments</option>
+          </select>
+          <button class="icon-button notif-button" id="notif-history-btn" title="Notifications" aria-label="Notifications">🔔<span class="notif-badge" id="notif-badge" hidden>0</span></button>
+          <button class="icon-button" id="refresh-button" title="Refresh data" aria-label="Refresh">↻</button>
+        </div>
+      </header>
+      <div class="page-wrap">
+        <section id="page-content" aria-live="polite"></section>
+        <div class="toast-stack" id="toast-stack">
+          <div class="toast-controls" id="toast-controls" hidden>
+            <button class="button button-small" id="toast-clear-all" type="button">Clear all</button>
+          </div>
+          <div class="toast-region" id="toast-region" aria-live="assertive"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="/static/app.js?v=0.3.0.9"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+program: example
+allow: ["example.com", "*.example.com"]
+deny: []
+allow_cidrs: []
+auth:
+  sessions:
+    - {name: anon, level: 0}
+    - {name: alice, level: 1, headers: {Cookie: "session=REPLACE_A"}}
+    - {name: bob, level: 1, headers: {Cookie: "session=REPLACE_B"}}

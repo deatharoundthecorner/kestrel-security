@@ -1,0 +1,39 @@
+# Python & Environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+.venv/
+venv/
+env/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Build & Packaging
+build/
+dist/
+*.spec
+*.zip
+
+# Local Secrets, Databases & Runtime Artifacts
+.env
+.env.*
+!.env.example
+*.db
+*.db-shm
+*.db-wal
+*.sqlite*
+artifacts/
+*.log
+*.pem
+*.key
+*.pfx
+scope.yaml
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
