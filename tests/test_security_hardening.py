@@ -262,6 +262,7 @@ async def test_cancelled_pipeline_records_cancelled_status(tmp_path, monkeypatch
     class SlowAdapter:
         name = "slow"
         intrusive = False
+        internal = True
 
         async def run(self, target, ctx):
             await asyncio.Event().wait()
